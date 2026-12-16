@@ -40,6 +40,7 @@ class MainMenuBar(wx.MenuBar):
         self.targetProfileEditorId = wx.NewId()
         self.implantSetEditorId = wx.NewId()
         self.graphFrameId = wx.NewId()
+        self.heatSimFrameId = wx.NewId()
         self.backupFitsId = wx.NewId()
         self.exportSkillsNeededId = wx.NewId()
         self.importCharacterId = wx.NewId()
@@ -98,6 +99,11 @@ class MainMenuBar(wx.MenuBar):
         fitMenu.Append(graphFrameItem)
         if not graphs.graphFrame_enabled:
             self.Enable(self.graphFrameId, False)
+        heatSimItem = wx.MenuItem(fitMenu, self.heatSimFrameId, _t("&Heat Simulator") + "\tCTRL+H")
+        heatSimItem.SetBitmap(BitmapLoader.getBitmap("state_overheated_small", "gui"))
+        fitMenu.Append(heatSimItem)
+        if not graphs.graphFrame_enabled:
+            self.Enable(self.heatSimFrameId, False)
         self.ignoreRestrictionItem = fitMenu.Append(self.toggleIgnoreRestrictionID, _t("Disable Fitting Re&strictions"))
 
         fitMenu.AppendSeparator()

@@ -446,6 +446,10 @@ class MainFrame(wx.Frame):
     def OnShowGraphFrameHidden(self, event):
         graphs.GraphFrame.openOne(self, includeHidden=True)
 
+    def OnShowHeatSimFrame(self, event):
+        from gui.heatSimFrame import HeatSimFrame
+        HeatSimFrame.openOne(self)
+
     def OnShowDevTools(self, event):
         DevTools.openOne(parent=self)
 
@@ -575,6 +579,7 @@ class MainFrame(wx.Frame):
         # Graphs
         self.Bind(wx.EVT_MENU, self.OnShowGraphFrame, id=menuBar.graphFrameId)
         self.Bind(wx.EVT_MENU, self.OnShowGraphFrameHidden, id=self.hiddenGraphsId)
+        self.Bind(wx.EVT_MENU, self.OnShowHeatSimFrame, id=menuBar.heatSimFrameId)
 
         toggleSearchBoxId = wx.NewId()
         toggleShipMarketId = wx.NewId()
