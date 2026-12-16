@@ -32,6 +32,7 @@ from gui.builtinContextMenus import itemVariationChange
 from gui.builtinContextMenus import itemMutations
 from gui.builtinContextMenus import moduleFill
 from gui.builtinContextMenus import moduleMutatedExport
+from gui.builtinContextMenus import moduleAbyssalSearch
 from gui.builtinContextMenus import moduleHeatSim
 from gui.builtinContextMenus import skillAffectors
 # Market stuff
